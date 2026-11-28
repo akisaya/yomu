@@ -29,7 +29,7 @@
   --paper-hi:#fdfbf6;
   --ink:#211e1a;
   --ink-2:#514a42;
-  --ink-3:#8d8377;
+  --ink-3:#78706a;
   --line:#e2dacc;
   --line-soft:#ece5d8;
   --shu:#b23a2b;
@@ -124,9 +124,9 @@ a{color:inherit;text-decoration:none}
   align-items:start;
 }
 .kicker{
-  margin:0 0 18px;
-  font-size:10.5px;
-  letter-spacing:.34em;
+  margin:0 0 16px;
+  font-size:11px;
+  letter-spacing:.26em;
   text-transform:uppercase;
   color:var(--ink-3);
 }
@@ -210,10 +210,11 @@ a{color:inherit;text-decoration:none}
 .entry{
   position:relative;
   display:grid;
-  grid-template-columns:minmax(0,1fr) 34px;
-  gap:clamp(12px,2.4vw,28px);
+  grid-template-columns:minmax(0,1fr) auto 30px;
+  grid-template-areas:"main meta arrow";
+  gap:clamp(10px,1.6vw,24px);
   align-items:start;
-  padding:clamp(24px,3.4vw,38px) 10px clamp(26px,3.4vw,40px) 2px;
+  padding:clamp(22px,3vw,32px) 6px clamp(22px,3vw,34px) 2px;
   border-top:1px solid var(--line);
   transition:background .22s;
 }
@@ -235,6 +236,7 @@ a{color:inherit;text-decoration:none}
 .entry:hover .e-arrow{transform:translateX(5px);color:var(--shu)}
 
 
+.e-main{grid-area:main;min-width:0}
 .e-kicker{
   margin:0 0 8px;
   font-family:var(--serif-jp);
@@ -261,18 +263,25 @@ a{color:inherit;text-decoration:none}
   max-width:40em;
 }
 .e-meta{
-  margin:12px 0 0;
+  grid-area:meta;
+  align-self:end;
+  margin:0;
   font-family:var(--mono);
   font-size:10.5px;
+  line-height:1.7;
   letter-spacing:.06em;
-  color:#a99e90;
+  color:#6b6358;
+  text-align:right;
+  white-space:nowrap;
 }
 .e-arrow{
+  grid-area:arrow;
+  align-self:end;
   font-family:var(--mono);
   font-size:15px;
-  color:#b9afa1;
+  color:var(--ink-3);
   justify-self:end;
-  padding-top:.35em;
+  line-height:1.4;
   transition:transform .25s, color .22s;
 }
 
@@ -291,7 +300,7 @@ footer{
 }
 .foot p{
   margin:0;
-  font-size:11.5px;
+  font-size:12px;
   line-height:1.95;
   color:var(--ink-3);
   letter-spacing:.03em;
@@ -308,7 +317,7 @@ footer{
   font-family:var(--mono);
   font-size:10px;
   letter-spacing:.22em;
-  color:#a99e90;
+  color:var(--ink-3);
 }
 .lia-a{
   display:inline-flex;
@@ -340,7 +349,7 @@ footer{
   font-family:var(--mono);
   font-size:10.5px;
   letter-spacing:.06em;
-  color:#a99e90;
+  color:#6b6358;
 }
 .lia-arrow{
   display:inline-block;
@@ -354,6 +363,14 @@ footer{
 .lia-a:hover .lia-name{color:var(--shu)}
 .lia-a:hover .lia-arrow{transform:translate(2px,-2px) rotate(-45deg);color:var(--shu)}
 
+@media (max-width:900px){
+  .entry{
+    grid-template-columns:minmax(0,1fr) 24px;
+    grid-template-areas:"main arrow" "meta meta";
+    gap:10px;
+  }
+  .e-meta{margin-top:12px;text-align:left;white-space:normal}
+}
 @media (max-width:760px){
   .bar-in{height:52px;gap:10px}
   .mast-grid{grid-template-columns:minmax(0,1fr)}
@@ -400,57 +417,57 @@ footer{
 
       <div class="entries">
         <a class="entry" href="nigehaji/index.html">
-          <div>
+          <div class="e-main">
             <p class="e-kicker" lang="ja">ドラマ『逃げるは恥だが役に立つ』／2016 第6話</p>
             <h3 class="e-jp" lang="ja">あとひと駅</h3>
             <p class="e-quote" lang="ja">「永遠に、着かなければいいのに…」</p>
-            <p class="e-meta">29 行 · 53 詞 · 原声つき · 脚本 野木亜紀子</p>
           </div>
+          <p class="e-meta">29 行 · 53 詞 · 原声つき · 脚本 野木亜紀子</p>
           <span class="e-arrow" aria-hidden="true">→</span>
         </a>
         <a class="entry" href="hirugao/index.html">
-          <div>
+          <div class="e-main">
             <p class="e-kicker" lang="ja">ドラマ『昼顔』／2014 第11話</p>
             <h3 class="e-jp" lang="ja">生物の北野です</h3>
             <p class="e-quote" lang="ja">「例え離れ離れになっても、相手の幸せを願い続ける。」</p>
-            <p class="e-meta">11 段落 · 59 詞 · 原声つき · 脚本 井上由美子</p>
           </div>
+          <p class="e-meta">11 段落 · 59 詞 · 原声つき · 脚本 井上由美子</p>
           <span class="e-arrow" aria-hidden="true">→</span>
         </a>
         <a class="entry" href="saikou-no-rikon-2/index.html">
-          <div>
+          <div class="e-main">
             <p class="e-kicker" lang="ja">ドラマ『最高の離婚』／2013 第8話</p>
             <h3 class="e-jp" lang="ja">光生さんへ</h3>
             <p class="e-quote" lang="ja">「好きな人とは生活上気が合わない、気が合う人は好きになれない。」</p>
-            <p class="e-meta">11 段落 · 60 詞 · 原声つき · 脚本 坂元裕二</p>
           </div>
+          <p class="e-meta">11 段落 · 60 詞 · 原声つき · 脚本 坂元裕二</p>
           <span class="e-arrow" aria-hidden="true">→</span>
         </a>
         <a class="entry" href="saikou-no-rikon/index.html">
-          <div>
+          <div class="e-main">
             <p class="e-kicker" lang="ja">ドラマ『最高の離婚』／2014 特別篇</p>
             <h3 class="e-jp" lang="ja">星野結夏さまへ</h3>
             <p class="e-quote" lang="ja">「恋がいつしか日常に変わること、日常が喜びに変わること。」</p>
-            <p class="e-meta">12 段落 · 55 詞 · 原声つき · 脚本 坂元裕二</p>
           </div>
+          <p class="e-meta">12 段落 · 55 詞 · 原声つき · 脚本 坂元裕二</p>
           <span class="e-arrow" aria-hidden="true">→</span>
         </a>
         <a class="entry" href="gomenne-seishun-9/index.html">
-          <div>
+          <div class="e-main">
             <p class="e-kicker" lang="ja">ドラマ『ごめんね青春！』／第９話 屋上の告白</p>
             <h3 class="e-jp" lang="ja">今は許しませんけど、乗り越えましょう</h3>
             <p class="e-quote" lang="ja">「俺が好きなんです。蜂矢先生のことが好きです。」</p>
-            <p class="e-meta">6 段落 · 49 詞 · 原声つき · 脚本 宮藤官九郎</p>
           </div>
+          <p class="e-meta">6 段落 · 49 詞 · 原声つき · 脚本 宮藤官九郎</p>
           <span class="e-arrow" aria-hidden="true">→</span>
         </a>
         <a class="entry" href="gomenne-seishun-10/index.html">
-          <div>
+          <div class="e-main">
             <p class="e-kicker" lang="ja">ドラマ『ごめんね青春！』／最終話 青春祭最後の夜</p>
             <h3 class="e-jp" lang="ja">全部、僕の青春なんです</h3>
             <p class="e-quote" lang="ja">「学校が好きだったんです。東高が好きだったんです。……全部、僕の青春なんです。」</p>
-            <p class="e-meta">8 段落 · 65 詞 · 原声つき · 脚本 宮藤官九郎</p>
           </div>
+          <p class="e-meta">8 段落 · 65 詞 · 原声つき · 脚本 宮藤官九郎</p>
           <span class="e-arrow" aria-hidden="true">→</span>
         </a>
       </div>
@@ -480,7 +497,7 @@ footer{
       </div>
       <div>
         <p>読む · 日剧台词精读<br>
-        收録 6 本 · 2026.11</p>
+        収録 6 本 · 2026.11</p>
       </div>
     </div>
   </div>

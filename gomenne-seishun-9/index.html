@@ -31,7 +31,7 @@
   --paper-hi:#fdfbf6;
   --ink:#211e1a;
   --ink-2:#514a42;
-  --ink-3:#8d8377;
+  --ink-3:#78706a;
   --line:#e2dacc;
   --line-soft:#ece5d8;
   --shu:#b23a2b;
@@ -189,10 +189,12 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   max-width:var(--maxw);
   margin:0 auto;
   padding-inline:clamp(18px,4vw,48px);
-  display:grid;
-  grid-template-columns:auto minmax(0,1fr);
-  gap:clamp(28px,6vw,88px);
-  align-items:start;
+  /* 右侧让出正文轨道列：首屏信息块右缘与纸卡右缘同线 */
+  padding-right:calc(clamp(18px,4vw,48px) + 186px + clamp(24px,4vw,54px));
+  display:flex;
+  justify-content:flex-end;
+  align-items:flex-start;
+  gap:clamp(28px,3.2vw,54px);
 }
 
 .hero-title{
@@ -241,13 +243,14 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 }
 
 .hero-info{
+  flex:0 0 520px;
   max-width:520px;
   padding-top:clamp(0px,2vw,26px);
 }
 .kicker{
   margin:0 0 14px;
   font-size:11px;
-  letter-spacing:.34em;
+  letter-spacing:.24em;
   text-transform:uppercase;
   color:var(--ink-3);
 }
@@ -342,6 +345,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .btn.primary:hover{background:#000;border-color:#000}
 .btn.ext{background:transparent}
 .btn.ext:hover{background:rgba(255,255,255,.9)}
+@media (max-width:420px){
+  .hero-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .hero-actions .btn{justify-content:center;height:44px;padding:0 6px;font-size:12.5px;letter-spacing:.04em}
+}
 
 .river{
   display:block;
@@ -476,7 +483,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 ruby{ruby-position:over}
 rt{
-  font-size:.5em;
+  font-size:.56em;
   font-weight:400;
   letter-spacing:.03em;
   color:#6b6358;
@@ -690,12 +697,13 @@ details.drill[open] > summary::before{rotate:0deg}
 details.drill[open] .d-preview{color:var(--ink-2)}
 
 .d-body{
-  padding:4px 8px 30px 2px;
+  margin:2px 0 18px;
+  padding:20px 22px 24px;
+  background:var(--paper-hi);
+  border:1px solid var(--line-soft);
+  border-radius:2px;
   display:grid;
-  gap:22px;
-}
-@media (min-width:820px){
-  .d-body{padding-left:calc(.62em + 38px)}
+  gap:18px;
 }
 .d-row{
   display:grid;
@@ -784,10 +792,10 @@ details.drill[open] .d-preview{color:var(--ink-2)}
 .skel{display:grid;gap:10px}
 .s-jp{
   margin:0;
-  padding:11px 13px;
-  background:rgba(255,255,255,.62);
-  border:1px solid var(--line);
-  border-radius:2px;
+  padding:2px 0 2px 14px;
+  border-left:2px solid rgba(178,58,43,.3);
+  background:none;
+  border-radius:0;
   font-family:var(--serif-jp-text);
   font-size:13.5px;
   line-height:1.95;
@@ -875,7 +883,7 @@ details.drill[open] .d-preview{color:var(--ink-2)}
   color:var(--ink);
   letter-spacing:.02em;
 }
-.search input::placeholder{color:#b6ab9d}
+.search input::placeholder{color:var(--ink-3)}
 .search input:focus{outline:none;border-bottom-color:var(--shu)}
 .count{
   font-family:var(--mono);
@@ -949,7 +957,7 @@ table.vocab tbody tr:hover{background:rgba(178,58,43,.03)}
 .p{
   font-family:var(--mono);
   font-size:10.5px;
-  color:#a99e90;
+  color:var(--ink-3);
   white-space:nowrap;
 }
 .p a{color:inherit;border-bottom:1px dotted #c8bcab}
@@ -994,14 +1002,12 @@ footer{
 .to-top{
   display:inline-flex;
   align-items:center;
-  gap:8px;
+  gap:7px;
   font-size:11px;
-  letter-spacing:.16em;
+  letter-spacing:.14em;
   color:var(--ink-3);
-  border:1px solid var(--line);
-  border-radius:2px;
-  padding:9px 14px;
-  background:rgba(255,255,255,.5);
+  border-bottom:1px solid var(--line);
+  padding:3px 0;
 }
 .to-top:hover{color:var(--shu);border-color:rgba(178,58,43,.3)}
 
@@ -1047,7 +1053,10 @@ details.fold[open] .fold-key::before{content:"閉じる"}
 }
 details.fold[open] .fold-key::after{rotate:0deg}
 details.fold > summary.sec-head:hover .fold-key{color:var(--shu)}
-.sec:has(> .wrap > details.fold:not([open])){padding-bottom:clamp(26px,3.4vw,46px)}
+.sec:has(> .wrap > details.fold:not([open])){
+  padding-top:clamp(26px,3.2vw,44px);
+  padding-bottom:clamp(26px,3.2vw,44px);
+}
 @media (max-width:560px){
   details.fold > summary.sec-head{padding-right:52px}
 }
@@ -1087,28 +1096,28 @@ details.drill:not([open])::details-content{block-size:0}
 .audible{display:flex;align-items:center;gap:12px;
   margin:0 0 clamp(14px,2.2vw,20px);padding:9px 0;
   border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft)}
-.au-label{flex:none;font-family:var(--mono);font-size:10px;letter-spacing:.1em;
+.au-label{flex:none;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;
   color:var(--ink-3);white-space:nowrap}
-.au-btn{width:30px;height:30px;flex:none;display:grid;place-items:center;border-radius:50%;
+.au-btn{width:34px;height:34px;flex:none;display:grid;place-items:center;border-radius:50%;
   border:1px solid rgba(107,99,88,.42);color:var(--ink-2);background:transparent;
   cursor:pointer;transition:color .2s,border-color .2s,background .2s}
 .au-btn:hover{color:var(--shu);border-color:rgba(178,58,43,.4);background:rgba(178,58,43,.05)}
 .au-btn:focus-visible{outline:2px solid rgba(178,58,43,.35);outline-offset:2px}
-.au-btn svg{width:12px;height:12px;fill:currentColor}
+.au-btn svg{width:13px;height:13px;fill:currentColor}
 .au-btn .i-pause{display:none}
 .audible.playing .au-btn{color:var(--shu);border-color:rgba(178,58,43,.45)}
 .audible.playing .i-play{display:none}
 .audible.playing .i-pause{display:block}
 .au-track{position:relative;flex:1 1 auto;min-width:60px;height:20px;
   display:flex;align-items:center;cursor:pointer;touch-action:none}
-.au-track::before{content:"";position:absolute;left:0;right:0;height:1px;background:var(--line)}
+.au-track::before{content:"";position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);height:2px;background:var(--line)}
 .au-track:focus-visible{outline:none}
 .au-track:focus-visible::before{background:var(--shu-soft)}
-.au-played{position:absolute;left:0;height:1px;background:var(--shu);width:0}
-.au-knob{position:absolute;left:0;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;
+.au-played{position:absolute;left:0;top:50%;transform:translateY(-50%);height:2px;background:var(--shu);width:0}
+.au-knob{position:absolute;left:0;top:50%;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;
   background:var(--shu);opacity:0;transition:opacity .2s}
 .audible:hover .au-knob,.audible.playing .au-knob,.audible.has-progress .au-knob,.au-track:focus-visible .au-knob{opacity:1}
-.au-clock{flex:none;font-family:var(--mono);font-size:9.5px;letter-spacing:.03em;
+.au-clock{flex:none;font-family:var(--mono);font-size:10.5px;letter-spacing:.03em;
   color:var(--ink-3);font-variant-numeric:tabular-nums}
 .au-clock b{font-weight:400;color:var(--ink-2)}
 .play .i-pause{display:none}
@@ -1118,9 +1127,12 @@ details.drill:not([open])::details-content{block-size:0}
 @media (max-width:1000px){
   .letter-layout{grid-template-columns:minmax(0,1fr)}
   .rail{display:none}
+  .hero-grid{padding-right:clamp(18px,4vw,48px)}
+  .hero-info{flex:0 1 520px}
 }
 @media (max-width:760px){
-  .hero-grid{grid-template-columns:minmax(0,1fr);gap:26px}
+  .hero-grid{flex-direction:column;align-items:flex-start;gap:26px}
+  .hero-info{flex:none;width:100%;max-width:none}
   .hero-title{display:block}
   .hero-title h1{
     writing-mode:horizontal-tb;
@@ -1173,7 +1185,7 @@ details.drill:not([open])::details-content{block-size:0}
   .num{width:1.5rem;font-size:10px;white-space:nowrap}
   .play{display:grid;opacity:.72;left:-4px;top:2.6em;width:26px;height:26px}
   .audible{gap:9px;flex-wrap:wrap}
-  .au-label,.au-clock{font-size:9px}
+  .au-label,.au-clock{font-size:10px}
   table.vocab th,table.vocab td{padding-inline:12px}
   table.vocab th:nth-child(3),table.vocab td:nth-child(3){display:none}
 }
@@ -1475,7 +1487,7 @@ media print{
   <section class="hero">
     <div class="hero-grid">
       <div class="hero-title">
-        <h1 lang="ja">ごめんね、<br>青春</h1>
+        <h1 lang="ja">ごめんね<br>青春</h1>
         <div class="seal" aria-hidden="true">謝罪</div>
       </div>
 

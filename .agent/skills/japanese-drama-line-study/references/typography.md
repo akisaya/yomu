@@ -7,7 +7,7 @@
 ```css
 :root{
   --paper:#f7f4ec; --paper-hi:#fdfbf6;
-  --ink:#211e1a; --ink-2:#514a42; --ink-3:#8d8377;
+  --ink:#211e1a; --ink-2:#514a42; --ink-3:#78706a;   /* ink-3 在纸上 4.4:1，元信息要能读 */
   --line:#e2dacc; --line-soft:#ece5d8;
   --shu:#b23a2b;            /* 朱红，只用于强调：印章、编号、悬停线、高亮 */
   --serif-jp:"Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP",serif;               /* 标题层，系统字体 */
@@ -93,6 +93,10 @@ inline-size ≈ 字数 ×（line-height + letter-spacing）
 
 标记只写一行：`<h1 lang="ja">あとひと駅</h1>`。单列标题在 58px 字号下约 336px 高，首屏由它撑起，右侧信息块自然落在中上段。
 
+**带 `<br>` 的多列标题，`inline-size` 按最长一列算够，否则浏览器会在 `<br>` 之外再折一次。** 实测踩过：`世の中に / 越えられない壁 / なんてねえんだ` 用 4.55em，第二列被拆成两列、小字列溢出；改成 7.6em 才排成三列。同理 `生物の北野 / です` 要 5.65em（5 字 × 1.13）。
+
+**`<h1>` 里不要放 `<ruby>`。** 竖排时假名排在字列右侧，会压进相邻一列；标题 58px 也不需要注音。读音留给正文与词表。
+
 **竖排大标题去掉标点。** `、` 在竖排里独占一格、四周全是空白，6 字标题排出来像 7 字，整列被拉长、首屏也被顶高。标题是版面元素，不是引文：去掉标点，正文与题眼里仍保留原样（`あと、ひと駅…`）。
 
 ## 顶栏
@@ -133,6 +137,7 @@ inline-size ≈ 字数 ×（line-height + letter-spacing）
 
 - **首屏到正文只留一层空白。** 曲线 → 24px → 纸边 → 52px → 第一行，桌面约 76px。曾经是 64＋74＝138px，看起来像断开了。
 - **标题块和音频条不要各画一条线。** `.addressee` 去掉底线与 `padding-bottom`，只留 `.audible` 的上线收住标题区；否则两条发丝线夹一条空白，正是「空白行太大」的来源。`.episode-break`（对白页，只有上线）同理。
+- **折叠态另算一套内距。** 两节都收起时，`.sec` 的上内距收到 44px（`clamp(26px,3.2vw,44px)`），不再用展开态的 96px：实测每个收起的小节从 213px 降到 159px，两行标题之间的空档从 142px 降到 80px。
 
 ## 剧照位（可选）
 
@@ -182,7 +187,7 @@ inline-size ≈ 字数 ×（line-height + letter-spacing）
 
 ```css
 ruby{ruby-position:over}
-rt{font-size:.5em;font-weight:400;letter-spacing:.03em;color:#9a8f81;line-height:1}
+rt{font-size:.56em;font-weight:400;letter-spacing:.03em;color:#6b6358;line-height:1}
 html[data-furigana="off"] rt{display:none}
 
 .cn{
@@ -197,7 +202,7 @@ html[data-cn="off"] .cn{display:none}
 ```
 
 - 只在汉字词上加 `<ruby>`，送假名留在外面。
-- `rt` 小于 `.45em` 会被裁切，`.5em` 是下限。
+- `rt` 小于 `.45em` 会被裁切，`.5em` 是下限；现在用 `.56em`（18px 正文 → 10px，390 下 9.2px）。`.5em` 在 1x 屏上细得只剩灰线。
 - 高亮名句不要用 `<mark>` 底色（换行会断），用背景渐变：
 
 ```css
@@ -236,6 +241,68 @@ apply(name, saved[name] !== false);         // 没记录过 = 开；只有显式
 ```
 
 默认值要同时写进 `<html data-furigana="on" data-cn="on">` 与按钮的 `aria-pressed="true"`，否则首帧会闪一下。
+
+## 首屏栅格
+
+首屏用 flex 而不是 auto 列，目的是**让信息块的右缘咬住纸卡右缘**，跨页翻的时候题眼不左右跳。
+
+```css
+.hero-grid{
+  padding-right:calc(clamp(18px,4vw,48px) + 186px + clamp(24px,4vw,54px)); /* 48 + 轨道 186 + 栏距 */
+  display:flex; justify-content:flex-end; align-items:flex-start;
+  gap:clamp(28px,3.2vw,54px);
+}
+.hero-info{flex:0 0 520px;max-width:520px}
+```
+
+- 右侧让出的三个数必须和 `.letter-layout` 的 `186px` 轨道、`clamp(24px,4vw,54px)` 栏距一致，否则纸卡右缘和信息块右缘对不上。
+- `.hero-info` 写死 `flex-basis:520px`。只给 `max-width` 时宽度由内容决定（356–520 之间浮动），左边界照样对不齐。
+- ≤1000px 轨道消失，把 `padding-right` 退回普通内距；≤760px 改 `flex-direction:column`、信息块 `width:100%`。
+- 实测：1440 下七页信息块统一落在 472–992，竖排标题右缘统一 426；之前是 405/466/494 三种位置。
+
+**≤420px 三个按钮要等分。** 390 内容宽 354，三个按钮加间距约 347，正好卡在折行边缘，「映像で見る」会掉成第二行。三列等宽 + 44px 高：
+
+```css
+@media (max-width:420px){
+  .hero-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .hero-actions .btn{justify-content:center;height:44px;padding:0 6px;font-size:12.5px;letter-spacing:.04em}
+}
+```
+
+**首页条目：元信息进右列。** 条目原来是「左文 + 右箭头」两列，1440 下正文止于 660、箭头在 1220，中间 500px 全是空场。改成三列栅格，元信息右对齐、与箭头同底：
+
+```css
+.entry{grid-template-columns:minmax(0,1fr) auto 30px;
+  grid-template-areas:"main meta arrow"}
+.e-meta{grid-area:meta;align-self:end;text-align:right;white-space:nowrap;color:#6b6358}
+@media (max-width:900px){.entry{grid-template-columns:minmax(0,1fr) 24px;
+  grid-template-areas:"main arrow" "meta meta"}.e-meta{text-align:left;white-space:normal}}
+```
+
+## 精读卡：一整块纸
+
+五层（骨格/文法/語彙/役割/訳注）之前只有骨格那一句包着白框，其余四层散在纸面上，卡片不成形。现在整张 `.d-body` 是一块 `--paper-hi`：
+
+```css
+.d-body{margin:2px 0 18px;padding:20px 22px 24px;
+  background:var(--paper-hi);border:1px solid var(--line-soft);border-radius:2px;
+  display:grid;gap:18px}
+.s-jp{padding:2px 0 2px 14px;border-left:2px solid rgba(178,58,43,.3);
+  background:none;border-radius:0}
+```
+
+骨格原句退回「引文」：只留左侧朱线，不再套白框（白框在 `--paper-hi` 上会二次发亮）。`details.drill[open]` 时卡片底边与列表发丝线留 18px，不要贴在一起。
+
+## 原声控件
+
+它是页面的主要交互，不要做成两条 1px 线：34px 圆钮、2px 轨道、已播部分朱红实线、时间 10.5px。轨道线与游标要 `top:50%` + `translateY(-50%)` 自己居中，绝对定位的 `::before` 不会自动对齐 flex 中线。
+
+```css
+.au-btn{width:34px;height:34px}          /* 图标 13px */
+.au-track::before{top:50%;transform:translateY(-50%);height:2px}
+.au-played{top:50%;transform:translateY(-50%);height:2px}
+.au-clock{font-size:10.5px}
+```
 
 ## 折叠卡
 
@@ -328,7 +395,7 @@ details.fold[open] .fold-key::after{rotate:0deg}
 @media (max-width:560px){.items .g-h{gap:.1em .5em}}
 ```
 
-`#6b6358` 是下限：再浅（`--ink-3`）在 1440 下几乎读不出来。窄屏时 `.g-h` 自动折成两行，不要改小字号硬塞。
+`#6b6358` 是下限：再浅（`--ink-3` = #78706a，4.4:1）只适合标注层级；正文级信息一律 `#6b6358`。窄屏时 `.g-h` 自动折成两行，不要改小字号硬塞。
 
 跳回信纸时的定位与示位：
 
