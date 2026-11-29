@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>写真 — 読む</title>
+<meta name="description" content="読む收录日剧的剧照。一剧一张，点开看这部剧里的台词精读。">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta name="theme-color" content="#f7f4ec">
+<link rel="canonical" href="https://akisaya.github.io/yomu/photos/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="読む">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:url" content="https://akisaya.github.io/yomu/photos/">
+<meta property="og:title" content="写真 — 読む">
+<meta property="og:description" content="一剧一张，点开看这部剧里的台词精读。">
+<meta property="og:image" content="https://akisaya.github.io/yomu/assets/og/photos.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="800">
+<meta property="og:image:height" content="800">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://akisaya.github.io/yomu/assets/og/photos.jpg">
+<style>
+:root{
+  --paper:#f7f4ec;
+  --paper-hi:#fdfbf6;
+  --ink:#211e1a;
+  --ink-2:#514a42;
+  --ink-3:#78706a;
+  --line:#e2dacc;
+  --line-soft:#ece5d8;
+  --shu:#b23a2b;
+  --serif-jp:"Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP",serif;
+  --serif-cn:"Songti SC","STSong","SimSun","Noto Serif SC",serif;
+  --sans:"Inter","Helvetica Neue","Hiragino Sans","PingFang SC",system-ui,sans-serif;
+  --mono:"SFMono-Regular","JetBrains Mono",ui-monospace,monospace;
+  --maxw:1120px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--sans);font-size:16px;line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:rgba(178,58,43,.14)}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--shu);outline-offset:4px;border-radius:2px}
+.wrap{max-width:var(--maxw);margin:0 auto;padding-inline:clamp(18px,4vw,48px)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* 页眉 */
+.bar{
+  position:sticky;top:0;z-index:60;
+  background:rgba(247,244,236,.84);
+  backdrop-filter:blur(14px) saturate(1.1);
+  -webkit-backdrop-filter:blur(14px) saturate(1.1);
+  border-bottom:1px solid var(--line-soft);
+}
+.bar-in{
+  max-width:var(--maxw);margin:0 auto;
+  padding-inline:clamp(18px,4vw,48px);
+  height:58px;display:flex;align-items:center;gap:20px;
+}
+.brand{display:flex;align-items:baseline;gap:10px}
+.brand .logo{font-family:var(--serif-jp);font-size:19px;letter-spacing:.18em;font-weight:500}
+.brand .sub{font-size:11px;letter-spacing:.16em;color:var(--ink-3)}
+.bar .back{
+  margin-left:auto;font-family:var(--mono);font-size:10.5px;
+  letter-spacing:.1em;color:var(--ink-3);transition:color .2s;
+}
+.bar .back:hover{color:var(--shu)}
+
+/* 区块 */
+.sec{padding:clamp(38px,5.4vw,64px) 0 clamp(40px,5.6vw,64px)}
+.sec-head{
+  display:flex;align-items:baseline;gap:clamp(12px,1.8vw,18px);
+  margin-bottom:clamp(20px,3vw,32px);
+}
+.sec-head h2{
+  margin:0;font-family:var(--serif-jp);
+  font-size:clamp(20px,2.3vw,25px);font-weight:500;letter-spacing:.12em;
+}
+.sec-count{
+  margin-left:auto;font-family:var(--mono);font-size:10.5px;
+  letter-spacing:.1em;color:var(--ink-3);white-space:nowrap;
+}
+
+/* 照片墙 */
+.wall{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  column-gap:clamp(12px,1.5vw,18px);
+  row-gap:clamp(24px,3vw,36px);
+}
+.tile{display:block;min-width:0}
+.tile-img{
+  position:relative;display:block;aspect-ratio:3/2;
+  border:1px solid var(--line);
+  background:var(--paper-hi);
+  overflow:hidden;
+}
+.tile-img.is-empty::before{       /* 空位的内框，像相册的相角 */
+  content:"";position:absolute;inset:9px;
+  border:1px solid rgba(226,218,204,.85);
+  pointer-events:none;
+}
+.tile-img img{
+  display:block;width:100%;height:100%;object-fit:cover;
+  filter:saturate(.9) contrast(1.02);
+  transition:filter .28s ease;
+}
+.tile-img.is-empty::after{        /* 未放图时的空位：竖排「写真」 */
+  content:"写真";
+  position:absolute;inset:0;
+  display:grid;place-items:center;
+  writing-mode:vertical-rl;text-orientation:upright;
+  font-family:var(--serif-jp);font-size:11px;
+  letter-spacing:.42em;color:rgba(120,112,106,.34);
+  pointer-events:none;
+}
+.tile-seal{
+  position:absolute;top:7px;right:7px;z-index:1;
+  display:grid;place-items:center;min-width:22px;height:22px;
+  padding:0 4px;
+  background:rgba(247,244,236,.92);
+  border:1px solid rgba(178,58,43,.45);
+  color:var(--shu);font-family:var(--serif-jp);
+  font-size:10px;line-height:1;letter-spacing:.02em;
+}
+.tile-jp{
+  display:block;margin-top:10px;
+  font-family:var(--serif-jp);font-size:15px;line-height:1.5;
+  letter-spacing:.05em;transition:color .2s ease;
+}
+.tile-meta{
+  display:block;margin-top:4px;
+  font-family:var(--mono);font-size:9.5px;line-height:1.7;
+  letter-spacing:.06em;color:var(--ink-3);
+  word-break:keep-all;overflow-wrap:break-word;
+}
+a.tile:hover .tile-img{border-color:rgba(178,58,43,.5)}
+a.tile:hover .tile-img img{filter:saturate(1) contrast(1.03)}
+a.tile:hover .tile-jp{color:var(--shu)}
+
+/* 说明 */
+.note{
+  margin:clamp(30px,4vw,44px) 0 0;padding-top:14px;
+  border-top:1px solid var(--line-soft);
+  font-family:var(--mono);font-size:10px;line-height:2.1;
+  letter-spacing:.06em;color:var(--ink-3);
+}
+.note p{margin:0}
+
+/* 页脚 */
+footer{
+  border-top:1px solid var(--line);
+  padding:clamp(26px,3.4vw,40px) 0 52px;
+  background:rgba(253,251,246,.5);
+}
+.foot{
+  display:flex;flex-wrap:wrap;gap:14px 40px;
+  justify-content:space-between;align-items:flex-start;
+}
+.foot p{margin:0;font-size:12px;line-height:1.95;color:var(--ink-3);letter-spacing:.03em}
+
+@media (prefers-reduced-motion: reduce){
+  .tile-img img,.tile-jp,.bar .back{transition:none}
+}
+@media (max-width:1000px){
+  .wall{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:760px){
+  .bar-in{height:52px;gap:10px}
+  .brand .sub{display:none}
+}
+@media (max-width:640px){
+  .wall{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:10px;row-gap:22px}
+  .tile-jp{font-size:13px;margin-top:8px}
+  .tile-meta{font-size:9px}
+  .tile-seal{top:6px;right:6px;height:19px;min-width:19px;font-size:9px}
+}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="../index.html">
+      <span class="logo">読む</span>
+      <span class="sub">日劇の台詞を、一行ずつ。</span>
+    </a>
+    <a class="back" href="../index.html">作品集へ ←</a>
+  </div>
+</header>
+
+<main>
+
+  <h1 class="vh">写真</h1>
+
+  <section class="sec" id="stills">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>写真</h2>
+        <span class="sec-count">17 部 · 一劇一葉</span>
+      </div>
+
+      <!--
+        一剧一格。图放 ../assets/wall/<剧名>.webp，文件名就用下面的中文剧名，3:2、720×480。
+        有图的格子放这一行（其余格子保持 class="tile-img is-empty" 的纸色空位）：
+          <img src="../assets/wall/剧名.webp" alt="『原題』の場面写真" width="720" height="480" loading="lazy" decoding="async">
+        有精读的剧才用 <a class="tile" href="…">，没有的保持 <div class="tile">，也不加朱印。
+      -->
+      <div class="wall">
+
+        <div class="tile">
+          <span class="tile-img">
+            <img src="../assets/wall/行骗天下JP.webp" alt="『コンフィデンスマンJP』の場面写真" width="720" height="480" loading="lazy" decoding="async">
+          </span>
+          <span class="tile-jp">行骗天下JP</span>
+          <span class="tile-meta">コンフィデンスマンJP · 2018 · フジ</span>
+        </div>
+
+        <a class="tile" href="../gomenne-seishun-9/index.html">
+          <span class="tile-img">
+            <img src="../assets/wall/对不起青春.webp" alt="『ごめんね青春！』の場面写真" width="720" height="480" loading="lazy" decoding="async">
+            <span class="tile-seal" aria-hidden="true">読 2</span>
+          </span>
+          <span class="tile-jp">对不起青春</span>
+          <span class="tile-meta">ごめんね青春！ · 2014 · TBS</span>
+        </a>
+
+        <a class="tile" href="../hirugao/index.html">
+          <span class="tile-img">
+            <img src="../assets/wall/昼颜.webp" alt="『昼顔』の場面写真" width="720" height="480" loading="lazy" decoding="async">
+            <span class="tile-seal" aria-hidden="true">読 1</span>
+          </span>
+          <span class="tile-jp">昼颜</span>
+          <span class="tile-meta">昼顔 · 2014 · フジ</span>
+        </a>
+
+        <a class="tile" href="../brush-up-life-ep1/index.html">
+          <span class="tile-img">
+            <img src="../assets/wall/重启人生.webp" alt="『ブラッシュアップライフ』の場面写真" width="720" height="480" loading="lazy" decoding="async">
+            <span class="tile-seal" aria-hidden="true">読 1</span>
+          </span>
+          <span class="tile-jp">重启人生</span>
+          <span class="tile-meta">ブラッシュアップライフ · 2023 · 日テレ</span>
+        </a>
+
+        <a class="tile" href="../saikou-no-rikon/index.html">
+          <span class="tile-img">
+            <img src="../assets/wall/最完美的离婚.webp" alt="『最高の離婚』の場面写真" width="720" height="480" loading="lazy" decoding="async">
+            <span class="tile-seal" aria-hidden="true">読 2</span>
+          </span>
+          <span class="tile-jp">最完美的离婚</span>
+          <span class="tile-meta">最高の離婚 · 2013 · フジ</span>
+        </a>
+
+        <div class="tile">
+          <span class="tile-img">
+            <img src="../assets/wall/家族的形式.webp" alt="『家族ノカタチ』の場面写真" width="720" height="480" loading="lazy" decoding="async">
+          </span>
+          <span class="tile-jp">家族的形式</span>
+          <span class="tile-meta">家族ノカタチ · 2016 · TBS</span>
+        </div>
+
+        <div class="tile">
+          <span class="tile-img">
+            <img src="../assets/wall/为了N.webp" alt="『Nのために』の場面写真" width="720" height="480" loading="lazy" decoding="async">
+          </span>
+          <span class="tile-jp">为了N</span>
+          <span class="tile-meta">Nのために · 2014 · TBS</span>
+        </div>
+
+        <div class="tile">
+          <span class="tile-img">
+            <img src="../assets/wall/半泽直树.webp" alt="『半沢直樹』の場面写真" width="720" height="480" loading="lazy" decoding="async">
+          </span>
+          <span class="tile-jp">半泽直树</span>
+          <span class="tile-meta">半沢直樹 · 2013 · TBS</span>
+        </div>
+
+        <div class="tile">
+          <span class="tile-img">
+            <img src="../assets/wall/Legal High.webp" alt="『リーガルハイ』の場面写真" width="720" height="480" loading="lazy" decoding="async">
+          </span>
+          <span class="tile-jp" lang="en">Legal High</span>
+          <span class="tile-meta">リーガルハイ · 2012 · フジ</span>
+        </div>
+
+        <a class="tile" href="../nigehaji/index.html">
+          <span class="tile-img">
+            <img src="../assets/wall/逃避可耻但有用.webp" alt="『逃げるは恥だが役に立つ』の場面写真" width="720" height="480" loading="lazy" decoding="async">
+            <span class="tile-seal" aria-hidden="true">読 1</span>
+          </span>
+          <span class="tile-jp">逃避可耻但有用</span>
+          <span class="tile-meta">逃げるは恥だが役に立つ · 2016 · TBS</span>
+        </a>
+
+        <div class="tile">
+          <span class="tile-img">
+            <img src="../assets/wall/阴差阳错的女演员们.webp" alt="『かもしれない女優たち』の場面写真" width="720" height="480" loading="lazy" decoding="async">
+          </span>
+          <span class="tile-jp">阴差阳错的女演员们</span>
+          <span class="tile-meta">かもしれない女優たち · 2015 · フジ</span>
+        </div>
+
+        <div class="tile">
+          <span class="tile-img">
+            <img src="../assets/wall/非自然死亡.webp" alt="『アンナチュラル』の場面写真" width="720" height="480" loading="lazy" decoding="async">
+          </span>
+          <span class="tile-jp">非自然死亡</span>
+          <span class="tile-meta">アンナチュラル · 2018 · TBS</span>
+        </div>
+
+        <div class="tile">
+          <span class="tile-img">
+            <img src="../assets/wall/朝九晚五.webp" alt="『5時から9時まで』の場面写真" width="720" height="480" loading="lazy" decoding="async">
+          </span>
+          <span class="tile-jp">朝九晚五</span>
+          <span class="tile-meta">5時から9時まで · 2015 · フジ</span>
+        </div>
+
+        <div class="tile">
+          <span class="tile-img">
+            <img src="../assets/wall/失恋巧克力职人.webp" alt="『失恋ショコラティエ』の場面写真" width="720" height="480" loading="lazy" decoding="async">
+          </span>
+          <span class="tile-jp">失恋巧克力职人</span>
+          <span class="tile-meta">失恋ショコラティエ · 2014 · フジ</span>
+        </div>
+
+        <div class="tile">
+          <span class="tile-img">
+            <img src="../assets/wall/东京女子图鉴.webp" alt="『東京女子図鑑』の場面写真" width="720" height="480" loading="lazy" decoding="async">
+          </span>
+          <span class="tile-jp">东京女子图鉴</span>
+          <span class="tile-meta">東京女子図鑑 · 2016 · フジ</span>
+        </div>
+
+        <div class="tile">
+          <span class="tile-img">
+            <img src="../assets/wall/轮到你了.webp" alt="『あなたの番です』の場面写真" width="720" height="480" loading="lazy" decoding="async">
+          </span>
+          <span class="tile-jp">轮到你了</span>
+          <span class="tile-meta">あなたの番です · 2019 · 日テレ</span>
+        </div>
+
+        <div class="tile">
+          <span class="tile-img">
+            <img src="../assets/wall/最爱.webp" alt="『最愛』の場面写真" width="720" height="480" loading="lazy" decoding="async">
+          </span>
+          <span class="tile-jp">最爱</span>
+          <span class="tile-meta">最愛 · 2021 · TBS</span>
+        </div>
+
+      </div>
+
+      <div class="note">
+        <p>一剧一张，取自各剧公开的剧照；有精读的剧，右上角朱印标篇数，点开直接进正文。</p>
+        <p>剧照版权归各剧制作方与放送局所有，本站仅作学习研究之用。</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <p>所有剧照、原文与译文仅供学习研究使用，版权归原作者及各家电视台所有。</p>
+      </div>
+      <div>
+        <p>読む · 日剧台词精读<br>
+        写真 17 部 · 2026.11</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -92,8 +92,13 @@ a{color:inherit;text-decoration:none}
   letter-spacing:.16em;
   color:var(--ink-3);
 }
+.bar-links{margin-left:auto;display:flex;align-items:center;gap:16px}
+.bar-links a{
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;
+  color:var(--ink-3);transition:color .2s;
+}
+.bar-links a:hover{color:var(--shu)}
 .bar .count{
-  margin-left:auto;
   font-family:var(--mono);
   font-size:10.5px;
   letter-spacing:.1em;
@@ -391,7 +396,10 @@ footer{
       <span class="logo">読む</span>
       <span class="sub">日劇の台詞を、一行ずつ。</span>
     </a>
-    <span class="count">収録 7 本</span>
+    <span class="bar-links">
+      <a href="photos/">写真 17 部</a>
+      <span class="count">収録 7 本</span>
+    </span>
   </div>
 </header>
 
