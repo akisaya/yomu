@@ -147,9 +147,9 @@ inline-size ≈ 字数 ×（line-height + letter-spacing）
 
 ```html
 <figure class="scene">
-  <img src="../assets/stills/<slug>-<what>.webp" alt="黒板を前に教壇から話す桜木建二"
+  <img src="../assets/stills/<slug>-<what>.webp" alt="用作页面剧照的画面说明"
        width="960" height="640" loading="lazy" decoding="async">
-  <figcaption>第11話 · 特進クラス最後の授業</figcaption>
+  <figcaption>第N話 · 场景说明</figcaption>
 </figure>
 ```
 
