@@ -204,8 +204,9 @@ def main():
     if not p.html_lang:
         p.errors.append("<html> 缺少 lang 属性")
 
-    # 剧照：文件要在、比例固定 3:2
+    # 图片：文件要在；剧照 3:2，写真墙的海报 2:3
     base = path.parent
+    wall = "photos" in path.parts
     for src_img, w, h, line in p.images:
         if src_img.startswith(("http://", "https://", "data:", "file:")):
             continue
@@ -218,8 +219,10 @@ def main():
         except (TypeError, ValueError):
             p.errors.append(f"img 缺 width/height（第 {line} 行）：{src_img}")
             continue
-        if abs(iw / ih - 1.5) > 0.04:
-            p.errors.append(f"剧照比例应为 3:2（第 {line} 行）：{iw}×{ih}")
+        ratio = iw / ih
+        ok = abs(ratio - 1.5) <= 0.04 or (wall and abs(ratio - 2 / 3) <= 0.02)
+        if not ok:
+            p.errors.append(f"图片比例不对（第 {line} 行）：{iw}×{ih}")
 
     # 音声：ローカル参照なら実体があること
     audios = re.findall(r"<audio[^>]*>", src)

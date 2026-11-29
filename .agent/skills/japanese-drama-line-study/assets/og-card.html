@@ -189,6 +189,49 @@ body{
   display:block;width:100%;aspect-ratio:3/2;object-fit:cover;
 }
 .home .bottom{margin-top:auto}
+
+/* ---------- 写真墙卡 ---------- */
+.photos{padding:52px 54px 44px}
+.photos .kicker{
+  font-family:var(--mono);
+  font-size:10.5px;
+  letter-spacing:.28em;
+  text-transform:uppercase;
+  color:var(--ink-3);
+}
+.photos .grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:11px;
+  margin-top:26px;
+}
+.photos .grid figure{
+  border:1px solid var(--line);
+  background:var(--paper);
+  overflow:hidden;
+}
+.photos .grid img{
+  display:block;width:100%;aspect-ratio:2/3;object-fit:cover;
+}
+.photos .cap{
+  display:flex;align-items:baseline;gap:14px;
+  margin-top:30px;
+}
+.photos .cap h1{
+  font-family:var(--serif-jp);
+  font-weight:500;
+  font-size:52px;
+  line-height:1;
+  letter-spacing:.14em;
+  font-feature-settings:"palt" 1;
+}
+.photos .cap .n{
+  font-family:var(--mono);
+  font-size:11px;
+  letter-spacing:.16em;
+  color:var(--ink-3);
+}
+.photos .bottom{margin-top:auto}
 </style>
 </head>
 <body>
@@ -196,6 +239,13 @@ body{
 
 <script>
 const DATA = {
+  photos: {
+    photos: true,
+    kicker: "写真 · 17 posters",
+    names: ["行骗天下JP", "对不起青春", "昼颜", "重启人生", "最完美的离婚", "家族的形式", "为了N", "半泽直树"],
+    title: "写真",
+    foot: ["17 部 · 一劇一枚", "akisaya.github.io/yomu/photos/"]
+  },
   home: {
     home: true,
     kicker: "Yomu · Japanese drama lines",
@@ -262,7 +312,17 @@ const d = DATA[slug];
 if (!d) throw new Error("unknown slug: " + slug);
 
 const card = document.getElementById("card");
-if (d.home) {
+if (d.photos) {
+  card.classList.add("photos");
+  const grid = d.names.map((n) =>
+    `<figure><img src="../../../../assets/posters/${n}.webp" alt=""></figure>`).join("");
+  card.innerHTML = `
+    <p class="kicker">${d.kicker}</p>
+    <div class="grid">${grid}</div>
+    <div class="cap"><h1>${d.title}</h1><span class="n">${d.foot[0]}</span></div>
+    <div class="bottom"><span>読む <span class="dot">・</span> 日剧台词精读</span><span>${d.foot[1]}</span></div>
+  `;
+} else if (d.home) {
   card.classList.add("home");
   const strip = d.strip.map((f) =>
     `<figure><img src="../../../../assets/stills/${f}" alt=""></figure>`).join("");
